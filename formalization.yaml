@@ -1,0 +1,250 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Structure of maximum-sum pairwise coprime sets (Erdős Problem 879)"
+  description: >-
+    Call S ⊆ {1, …, n} admissible if any two distinct elements are coprime,
+    and optimal if it is admissible with maximal sum. This formalization
+    proves that for all large n no element of any optimal set is divisible
+    by two distinct primes p, r with p² ≤ n and r² ≤ n. Hence every element
+    is 1, a prime above √n, a prime power, or p^k·q with p ≤ √n < q, the
+    shape used without proof in competitive-programming solutions of
+    Project Euler 355 and BZOJ 3308. The theorem strengthens Kitamura's Lean
+    theorem that every element has at most two distinct prime factors, which
+    answers the second question of Erdős Problem 879 in the negative. The
+    proof is an exchange argument. Every prime up to n divides exactly one
+    element of an optimal set. A window (λn/d, n/d] contains at least
+    π(n/d) − π(λn/d) − π(d/λ) primes above √n that are themselves elements,
+    because each other prime Q of the window lies in an element Qm whose
+    least prime factor is below d/λ and does not divide the element a under
+    study. If a had two small prime factors, one or two such primes Q would
+    let a be replaced by elements of larger total, with three cases and the
+    constants (λ, d²/n) = (5/9, 1/6) and (12/13, 1/48). The prime number
+    theorem makes the window counts positive for all large n.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A05", "11A41", "11N05"]
+
+sources:
+  - title: "Structure of maximum-sum pairwise coprime sets: at most one prime factor up to √n"
+    type: original-proof
+    relationship: other
+    note: >-
+      The informal proof was written by an AI agent (Claude Fable 5.2) on
+      2026-12-16 and refereed by a separate session, which re-checked the
+      prime-counting inequalities numerically and proposed the parametrised
+      form formalized here. A literature search on 2026-12-16 (OEIS,
+      Chinese and English competitive-programming write-ups, arXiv,
+      OpenAlex, hexagonmath.org, GitHub code and issues, the
+      erdosproblems.com forum, MathWorld, zbMATH) found the structure
+      stated without proof in competitive programming since 2016 and
+      described there as unproved in 2018 and 2021, and found no proof.
+      As far as we know, this is the first proof of it and the first Lean
+      proof. Not read: the Project Euler 355 solution forum, some
+      Codeforces editorials, and the original papers of Erdős and van Lint
+      (1983) and Erdős (1984, 1998).
+    author_endorsement: n/a
+  - title: "Erdős Problem #879"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/879"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/879"
+    relationship: background
+    note: >-
+      The problem. Its first question (is G(n) > H(n) − n^{1+o(1)}?) is open
+      and not addressed here. Its second question (does the optimal set
+      contain integers with at least k distinct prime factors, for every
+      k ≥ 2?) is answered in the negative by Kitamura's theorem, which the
+      theorem here implies.
+    author_endorsement: not-contacted
+  - title: "BZOJ 3308 solution (九月的咖啡店)"
+    authors:
+      - "DaD3zZ-Beyonder"
+    type: "web post"
+    location: "https://www.cnblogs.com/DaD3zZ-Beyonder/p/5389347.html"
+    relationship: background
+    note: >-
+      2016. States the two conclusions behind the min-cost-flow solution:
+      a chosen number has at most two prime factors, and if two, one is
+      below √n and the other above. No proof.
+    author_endorsement: not-contacted
+  - title: "BZOJ 3308 solution"
+    authors:
+      - "huyufeifei"
+    type: "web post"
+    location: "https://www.cnblogs.com/huyufeifei/p/10103033.html"
+    relationship: background
+    note: >-
+      2018-12-11. States the same conclusion and says that its proof is not
+      yet known ("证明还不知道").
+    author_endorsement: not-contacted
+  - title: "省选测试25, problem C"
+    authors:
+      - "Shawk"
+    type: "web post"
+    location: "https://www.cnblogs.com/shawk/p/14420282.html"
+    relationship: background
+    note: >-
+      2021-02-21. The same problem; calls the structure an unproved
+      conclusion that feels right.
+    author_endorsement: not-contacted
+  - title: "OEIS A186736, C++ program"
+    type: "web post"
+    location: "https://oeis.org/A186736/a186736.cpp.txt"
+    relationship: background
+    note: >-
+      2026. Asserts, citing an unnamed contest editorial, that in the
+      optimal solution every number has at most two prime factors, one
+      below √n and one not, without proof.
+    author_endorsement: not-contacted
+  - title: "erdos-879-lean (Lean development for Erdős Problem 879)"
+    authors:
+      - "Kenta Kitamura"
+    type: "web post"
+    location: "https://github.com/KitaKen1/erdos-879-lean"
+    relationship: background
+    note: >-
+      Lean proof (2026-09) that for all large n every element of every
+      optimal set has at most two distinct prime factors. Its argument
+      excludes two prime factors only when both are at most √n/16. The
+      definitions IsAdmissible and IsOptimal and the vendored prime number
+      theorem used here come from this work.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/5302"
+    relationship: builds-on
+    note: >-
+      Kitamura's formal-conjectures PR for Erdős Problem 879 (not merged at
+      commit 54914c8e). IsAdmissible and IsOptimal are copied verbatim from
+      FormalConjectures/ErdosProblems/879.lean at PR head
+      da5f6e92971fe4bea882aac7c046e7886f6b0c55 into
+      Erdos879CoprimeStructure/Statement.lean, and Challenge.lean restates
+      them in the same source form. Comparator checks that the copies are
+      the same terms.
+  - id: "https://github.com/KitaKen1/erdos-879-lean"
+    relationship: builds-on
+    note: >-
+      Erdos879CoprimeStructure/PNT.lean is lines 17-4596 of
+      lean4web/Erdos879Lean4Web.lean at commit
+      e5356c5579acdfbe488acf72514a19cc332da501 (Apache-2.0), Kitamura's
+      single-file port of the part of PrimeNumberTheoremAnd
+      (AlexKontorovich/PrimeNumberTheoremAnd, Apache-2.0, commit a5154676)
+      that gives the prime number theorem in the form pi_alt. The changes
+      (a module header and one removed comment) are listed in the file
+      header.
+
+status:
+  scope: >-
+    Formalizes that for all large n, for every optimal S (pairwise coprime
+    on distinct elements, contained in {1, …, n}, with maximal sum), every
+    a ∈ S and all distinct primes p, r dividing a, not both p² ≤ n and
+    r² ≤ n. The parametrised form (n ≥ 115248 plus two prime-counting
+    inequalities) is the lemma struct_of_supply of the development but not a
+    separate Comparator statement. The explicit threshold n ≥ 150000 and the
+    computer-assisted claim for every n ≥ 1 are not formalized. The first
+    question of Erdős Problem 879 is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the informal proof with all constants from a one-page brief on
+        Erdős Problem 879, and checked the prime-counting inequalities and
+        small cases numerically. A separate session refereed it.
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        The brief summarised the public work, including Kitamura's Lean
+        theorem and its two-stage argument.
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the Lean proof (650 lines) from the refereed argument, on top of
+        the vendored prime number theorem, in a research harness with a
+        locked statement, kernel-checked verification and standard axioms
+        only.
+      cost:
+        wall_time: "not tracked (the run was interrupted by a usage limit)"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Brief attempt: the refereed theorem and the referee's parametrised
+        statement. A parallel blind attempt stopped with two open goals.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Port of the proof to this Palomar layout (Lean v4.35.0, Mathlib
+        v4.35.0, module system, Mathlib-only Challenge) and documentation.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the mathematics or the Lean proof. The human chose the
+    problem and approved the formal statement before any proving, after
+    seeing it with an English paraphrase and its edge cases. AI agents
+    (Claude models) wrote the informal proof, drafted the statement and
+    wrote the Lean proof, and the Lean kernel checked it.
+
+fidelity:
+  divergences: >-
+    None known. The statement is eventual (∀ᶠ n in atTop). Admissible and
+    optimal are as in Kitamura's formal-conjectures PR: S ⊆ Finset.Icc 1 n,
+    pairwise coprime on distinct elements, and no admissible set has a
+    larger sum. Every optimal set is covered, not only some optimal set.
+    "Small" is p ^ 2 ≤ n in ℕ, so p = √n counts as small. The shape
+    statement (1, a large prime, p^k, or p^k·q) follows from the theorem
+    together with the fact that two primes above √n have product above n.
+    The maximality of the exponents is not part of the statement.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the proof or the informal argument. Correctness
+    rests on the Lean kernel and the independent kernels run by Comparator.
+    The informal argument was refereed by a separate AI session. The formal
+    statement was approved by the human maintainer before proving.
+
+alignment:
+  namespace: "Erdos879CoprimeStructure"
+  statements:
+    - source: "Structure of maximum-sum pairwise coprime sets: at most one prime factor up to √n"
+      lean: "Erdos879CoprimeStructure.erdos_879_variants_structure"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For all large n, every S : Finset ℕ with IsOptimal n S, every a ∈ S
+        and all primes p ≠ r with p ∣ a and r ∣ a satisfy
+        ¬ (p ^ 2 ≤ n ∧ r ^ 2 ≤ n).
+
+acknowledgements: >-
+  Mathlib. Kenta Kitamura (KitaKen1/erdos-879-lean, formal-conjectures PR
+  5302, Apache-2.0) for the definitions IsAdmissible and IsOptimal, his
+  Lean proof that every element has at most two prime factors, and the
+  single-file port of the prime number theorem vendored here. The PrimeNumberTheoremAnd project
+  (Apache-2.0) for the proof of the prime number theorem in that port.
