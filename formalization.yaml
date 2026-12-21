@@ -34,9 +34,18 @@ classification:
 
 sources:
   - title: "Structure of maximum-sum pairwise coprime sets: at most one prime factor up to √n"
-    type: original-proof
-    relationship: other
+    authors:
+      - "Tuna Ovul"
+    contributors:
+      - name: "Claude Fable 5.2 (Anthropic)"
+        role: "AI system that found the proof"
+    id: "https://github.com/tunaovul/erdos879-coprime-structure-lean"
+    type: "informal note"
+    location: "https://github.com/tunaovul/erdos879-coprime-structure-lean/tree/e0808341da339625577239b377061915748deb81"
+    relationship: formalizes
     note: >-
+      The earlier public repository with the result, a proof outline and
+      the Lean proof that this entry ports.
       The informal proof was written by an AI agent (Claude Fable 5.2) on
       2026-12-16 and refereed by a separate session, which re-checked the
       prime-counting inequalities numerically and proposed the parametrised
@@ -50,7 +59,7 @@ sources:
       proof. Not read: the Project Euler 355 solution forum, some
       Codeforces editorials, and the original papers of Erdős and van Lint
       (1983) and Erdős (1984, 1998).
-    author_endorsement: n/a
+    author_endorsement: participated
   - title: "Erdős Problem #879"
     authors:
       - "Thomas F. Bloom"

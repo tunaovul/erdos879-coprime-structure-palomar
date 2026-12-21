@@ -2,7 +2,7 @@
 
 A [Palomar](https://palomar-registry.org/) submission of a complete Lean 4 / Mathlib proof of a
 structure theorem for the sets in [Erdős problem #879](https://www.erdosproblems.com/879): for all
-large $n$, every element of every maximum-sum pairwise coprime subset of $\{1, \dots, n\}$ has at
+large $n$, every element of every maximum-sum pairwise coprime subset of $\lbrace 1, \dots, n\rbrace$ has at
 most one prime factor $p$ with $p^2 \le n$. Competitive programmers have used this structure since
 at least 2016 (Project Euler 355, BZOJ 3308) and have described it as unproved. The first part of
 #879 is open, and this entry does not address it.
@@ -11,7 +11,7 @@ Submissions go through the form at https://submit.palomar-registry.org/.
 
 ## The statement
 
-Call $S \subseteq \{1, \dots, n\}$ admissible if any two distinct elements are coprime, and optimal
+Call $S \subseteq \lbrace 1, \dots, n\rbrace$ admissible if any two distinct elements are coprime, and optimal
 if it is admissible and no admissible set has a larger sum. `Challenge.lean` imports Mathlib only:
 
 ```lean
@@ -41,7 +41,7 @@ Kitamura's formal-conjectures
 - It implies Kitamura's theorem that every element has at most two distinct prime factors for
   large $n$, which answers the second question of #879 in the negative.
 - The statement is eventual. The informal argument with explicit prime-counting bounds gives
-  $n \ge 150\,000$, and exact computations suggest every $n \ge 1$; neither is formalized.
+  $n \ge 150\thinspace 000$, and exact computations suggest every $n \ge 1$; neither is formalized.
 
 ## Layout
 
@@ -72,7 +72,7 @@ Fix $n$ and an optimal set $S$.
    factor $\ell$ satisfies $\ell < d/\lambda$ and $\ell \nmid a$, and $Q \mapsto \ell$ is
    injective. So the window has at least $\pi(n/d) - \pi(\lambda n/d) - \pi(d/\lambda)$ free
    primes, one more if a second prime $r \le d$ divides $a$.
-4. The theorem for $n \ge 115\,248$, given two supply inequalities of this form with
+4. The theorem for $n \ge 115\thinspace 248$, given two supply inequalities of this form with
    $(\lambda, \kappa) = (5/9, 1/6)$ and $(12/13, 1/48)$ (`struct_of_supply`). Suppose $a \in S$
    has two small prime factors; let $p$ be its least prime factor and $r$ its largest small prime
    factor. If $r^2 \le n/6$, two free primes contradict (X2). If $r^2 > n/6$ and $p^2 \le n/48$
@@ -114,7 +114,7 @@ arXiv, OpenAlex, hexagonmath.org, GitHub code and issues, the erdosproblems.com 
 zbMATH) gave the following picture.
 
 - **Stated without proof.** The structure is the key step of the min-cost-flow solution of
-  BZOJ 3308 (the same problem as Project Euler 355, $n = 200\,000$). It is stated without proof
+  BZOJ 3308 (the same problem as Project Euler 355, $n = 200\thinspace 000$). It is stated without proof
   in a 2016 write-up ([DaD3zZ-Beyonder](https://www.cnblogs.com/DaD3zZ-Beyonder/p/5389347.html)),
   called unproved in 2018 ([huyufeifei](https://www.cnblogs.com/huyufeifei/p/10103033.html):
   "证明还不知道", proof not yet known) and in 2021
